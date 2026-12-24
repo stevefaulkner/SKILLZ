@@ -1,0 +1,713 @@
+[
+ {
+  "id": "T001",
+  "area": "roles",
+  "html": "<a href=\"/x\" role=\"button\">Save</a>",
+  "expected": "pass",
+  "rule": "a[href] allows button"
+ },
+ {
+  "id": "T002",
+  "area": "roles",
+  "html": "<a href=\"/x\" role=\"heading\">Title</a>",
+  "expected": "error",
+  "rule": "a[href] does not allow heading"
+ },
+ {
+  "id": "T003",
+  "area": "roles",
+  "html": "<a href=\"/x\" role=\"link\">Home</a>",
+  "expected": "warning",
+  "rule": "redundant link role"
+ },
+ {
+  "id": "T004",
+  "area": "roles",
+  "html": "<a role=\"link\" aria-disabled=\"true\">Next</a>",
+  "expected": "pass",
+  "rule": "placeholder link may be a disabled link"
+ },
+ {
+  "id": "T005",
+  "area": "roles",
+  "html": "<a href=\"/x\" aria-disabled=\"true\">Next</a>",
+  "expected": "warning",
+  "rule": "aria-disabled=true on a[href] not recommended"
+ },
+ {
+  "id": "T006",
+  "area": "roles",
+  "html": "<button role=\"heading\">Search</button>",
+  "expected": "error",
+  "rule": "button does not allow heading"
+ },
+ {
+  "id": "T007",
+  "area": "roles",
+  "html": "<button type=\"button\" role=\"switch\" aria-checked=\"false\">Wifi</button>",
+  "expected": "pass",
+  "rule": "button allows switch"
+ },
+ {
+  "id": "T008",
+  "area": "roles",
+  "html": "<button role=\"button\">Go</button>",
+  "expected": "warning",
+  "rule": "redundant button role"
+ },
+ {
+  "id": "T009",
+  "area": "roles",
+  "html": "<button aria-pressed=\"true\">Bold</button>",
+  "expected": "pass",
+  "rule": "aria-pressed extends button"
+ },
+ {
+  "id": "T010",
+  "area": "roles",
+  "html": "<article role=\"region\" aria-label=\"News\">x</article>",
+  "expected": "pass",
+  "rule": "article allows region"
+ },
+ {
+  "id": "T011",
+  "area": "roles",
+  "html": "<article role=\"button\">x</article>",
+  "expected": "error",
+  "rule": "article does not allow button"
+ },
+ {
+  "id": "T012",
+  "area": "roles",
+  "html": "<aside role=\"search\">x</aside>",
+  "expected": "pass",
+  "rule": "aside allows search"
+ },
+ {
+  "id": "T013",
+  "area": "roles",
+  "html": "<aside role=\"main\">x</aside>",
+  "expected": "error",
+  "rule": "aside does not allow main"
+ },
+ {
+  "id": "T014",
+  "area": "roles",
+  "html": "<nav role=\"tablist\"><a href=\"#a\" role=\"tab\">A</a></nav>",
+  "expected": "pass",
+  "rule": "nav allows tablist"
+ },
+ {
+  "id": "T015",
+  "area": "roles",
+  "html": "<nav role=\"navigation\">x</nav>",
+  "expected": "warning",
+  "rule": "redundant navigation role"
+ },
+ {
+  "id": "T016",
+  "area": "roles",
+  "html": "<main role=\"region\">x</main>",
+  "expected": "error",
+  "rule": "main allows only main"
+ },
+ {
+  "id": "T017",
+  "area": "roles",
+  "html": "<dialog role=\"alertdialog\" aria-label=\"Warning\">x</dialog>",
+  "expected": "pass",
+  "rule": "dialog allows alertdialog"
+ },
+ {
+  "id": "T018",
+  "area": "roles",
+  "html": "<div role=\"tablist\"><h2 role=\"tab\">Tab</h2></div>",
+  "expected": "pass",
+  "rule": "headings allow tab"
+ },
+ {
+  "id": "T019",
+  "area": "roles",
+  "html": "<h2 role=\"button\">Toggle</h2>",
+  "expected": "error",
+  "rule": "headings do not allow button"
+ },
+ {
+  "id": "T020",
+  "area": "roles",
+  "html": "<ul role=\"tablist\"><li role=\"tab\">A</li></ul>",
+  "expected": "pass",
+  "rule": "ul allows tablist; li then takes any role"
+ },
+ {
+  "id": "T021",
+  "area": "roles",
+  "html": "<ul><li role=\"tab\">A</li></ul>",
+  "expected": "error",
+  "rule": "li in a list allows only listitem"
+ },
+ {
+  "id": "T022",
+  "area": "roles",
+  "html": "<ul role=\"navigation\"><li>A</li></ul>",
+  "expected": "error",
+  "rule": "ul does not allow navigation"
+ },
+ {
+  "id": "T023",
+  "area": "roles",
+  "html": "<fieldset role=\"radiogroup\"><legend>Size</legend></fieldset>",
+  "expected": "pass",
+  "rule": "fieldset allows radiogroup"
+ },
+ {
+  "id": "T024",
+  "area": "roles",
+  "html": "<fieldset><legend role=\"heading\" aria-level=\"2\">Size</legend></fieldset>",
+  "expected": "error",
+  "rule": "legend allows no role"
+ },
+ {
+  "id": "T025",
+  "area": "roles",
+  "html": "<label for=\"n\" role=\"button\">Name</label><input id=\"n\">",
+  "expected": "error",
+  "rule": "associated label allows no role"
+ },
+ {
+  "id": "T026",
+  "area": "roles",
+  "html": "<dl><div role=\"listitem\"><dt>a</dt><dd>b</dd></div></dl>",
+  "expected": "error",
+  "rule": "div child of dl allows only none/presentation"
+ },
+ {
+  "id": "T027",
+  "area": "roles",
+  "html": "<figure role=\"group\"><img src=\"a.png\" alt=\"a\"><figcaption>c</figcaption></figure>",
+  "expected": "error",
+  "rule": "figure with figcaption"
+ },
+ {
+  "id": "T028",
+  "area": "roles",
+  "html": "<figure role=\"group\"><img src=\"a.png\" alt=\"a\"></figure>",
+  "expected": "pass",
+  "rule": "figure without figcaption allows any role"
+ },
+ {
+  "id": "T029",
+  "area": "roles",
+  "html": "<details><summary role=\"button\">More</summary>x</details>",
+  "expected": "error",
+  "rule": "summary of details allows no role"
+ },
+ {
+  "id": "T030",
+  "area": "roles",
+  "html": "<hr role=\"presentation\">",
+  "expected": "pass",
+  "rule": "hr allows presentation"
+ },
+ {
+  "id": "T031",
+  "area": "roles",
+  "html": "<audio src=\"a.mp3\" controls role=\"group\"></audio>",
+  "expected": "error",
+  "rule": "audio allows only application"
+ },
+ {
+  "id": "T032",
+  "area": "roles",
+  "html": "<video src=\"a.mp4\" controls role=\"application\" aria-label=\"Player\"></video>",
+  "expected": "pass",
+  "rule": "video allows application"
+ },
+ {
+  "id": "T033",
+  "area": "roles",
+  "html": "<select role=\"listbox\"><option>a</option></select>",
+  "expected": "error",
+  "rule": "drop-down select allows menu, not listbox"
+ },
+ {
+  "id": "T034",
+  "area": "roles",
+  "html": "<select multiple role=\"menu\"><option>a</option></select>",
+  "expected": "error",
+  "rule": "list box select allows only listbox"
+ },
+ {
+  "id": "T035",
+  "area": "roles",
+  "html": "<table role=\"grid\"><tr><td role=\"button\">x</td></tr></table>",
+  "expected": "error",
+  "rule": "td in grid allows only gridcell"
+ },
+ {
+  "id": "T036",
+  "area": "roles",
+  "html": "<table role=\"presentation\"><tr><td>x</td></tr></table>",
+  "expected": "pass",
+  "rule": "table allows any role"
+ },
+ {
+  "id": "T037",
+  "area": "roles",
+  "html": "<div role=\"select\">x</div>",
+  "expected": "error",
+  "rule": "abstract role"
+ },
+ {
+  "id": "T038",
+  "area": "roles",
+  "html": "<div role=\"generic\">x</div>",
+  "expected": "warning",
+  "rule": "generic should not be used"
+ },
+ {
+  "id": "T039",
+  "area": "roles",
+  "html": "<div role=\"main\">x</div>",
+  "expected": "pass",
+  "rule": "div allows any role"
+ },
+ {
+  "id": "T040",
+  "area": "img",
+  "html": "<img src=\"a.png\" alt=\"Save\" role=\"button\" tabindex=\"0\">",
+  "expected": "pass",
+  "rule": "named img allows button"
+ },
+ {
+  "id": "T041",
+  "area": "img",
+  "html": "<img src=\"a.png\" alt=\"Logo\" role=\"presentation\">",
+  "expected": "error",
+  "rule": "named img does not allow presentation"
+ },
+ {
+  "id": "T042",
+  "area": "img",
+  "html": "<img src=\"a.png\" role=\"button\">",
+  "expected": "error",
+  "rule": "unnamed img allows only none/presentation"
+ },
+ {
+  "id": "T043",
+  "area": "img",
+  "html": "<img src=\"a.png\" alt=\"\" role=\"button\">",
+  "expected": "error",
+  "rule": "empty alt allows only none/presentation"
+ },
+ {
+  "id": "T044",
+  "area": "img",
+  "html": "<img src=\"a.png\" alt=\"\" role=\"presentation\">",
+  "expected": "warning",
+  "rule": "redundant on empty alt"
+ },
+ {
+  "id": "T045",
+  "area": "img",
+  "html": "<img src=\"a.png\" alt=\"\" aria-hidden=\"true\">",
+  "expected": "pass",
+  "rule": "aria-hidden allowed with empty alt"
+ },
+ {
+  "id": "T046",
+  "area": "img",
+  "html": "<img src=\"a.png\" alt=\"\" aria-describedby=\"d\"><p id=\"d\">x</p>",
+  "expected": "error",
+  "rule": "no other aria on empty alt"
+ },
+ {
+  "id": "T047",
+  "area": "input",
+  "html": "<input type=\"checkbox\" role=\"switch\" aria-label=\"Wifi\">",
+  "expected": "pass",
+  "rule": "checkbox allows switch"
+ },
+ {
+  "id": "T048",
+  "area": "input",
+  "html": "<input type=\"checkbox\" role=\"button\" aria-pressed=\"false\" aria-label=\"Bold\">",
+  "expected": "pass",
+  "rule": "checkbox as button needs aria-pressed"
+ },
+ {
+  "id": "T049",
+  "area": "input",
+  "html": "<input type=\"checkbox\" role=\"button\" aria-label=\"Bold\">",
+  "expected": "error",
+  "rule": "button role without aria-pressed"
+ },
+ {
+  "id": "T050",
+  "area": "input",
+  "html": "<input type=\"checkbox\" aria-checked=\"true\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "aria-checked on native checkbox"
+ },
+ {
+  "id": "T051",
+  "area": "input",
+  "html": "<input type=\"radio\" aria-checked=\"true\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "aria-checked on native radio"
+ },
+ {
+  "id": "T052",
+  "area": "input",
+  "html": "<input type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-label=\"City\">",
+  "expected": "pass",
+  "rule": "text allows combobox"
+ },
+ {
+  "id": "T053",
+  "area": "input",
+  "html": "<input type=\"email\" role=\"combobox\" aria-expanded=\"false\" aria-label=\"Email\">",
+  "expected": "error",
+  "rule": "email without list allows only textbox"
+ },
+ {
+  "id": "T054",
+  "area": "input",
+  "html": "<input list=\"l\" role=\"searchbox\" aria-label=\"x\"><datalist id=\"l\"></datalist>",
+  "expected": "error",
+  "rule": "input with list allows only combobox"
+ },
+ {
+  "id": "T055",
+  "area": "input",
+  "html": "<input list=\"l\" aria-haspopup=\"listbox\" aria-label=\"x\"><datalist id=\"l\"></datalist>",
+  "expected": "warning",
+  "rule": "aria-haspopup with list"
+ },
+ {
+  "id": "T056",
+  "area": "input",
+  "html": "<input type=\"password\" role=\"textbox\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "password allows no role"
+ },
+ {
+  "id": "T057",
+  "area": "input",
+  "html": "<input type=\"number\" role=\"textbox\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "number allows only spinbutton"
+ },
+ {
+  "id": "T058",
+  "area": "input",
+  "html": "<input type=\"range\" aria-valuemax=\"10\" aria-label=\"x\">",
+  "expected": "warning",
+  "rule": "aria-valuemax on range without max"
+ },
+ {
+  "id": "T059",
+  "area": "input",
+  "html": "<input type=\"range\" max=\"10\" aria-valuemax=\"10\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "aria-valuemax with max"
+ },
+ {
+  "id": "T060",
+  "area": "input",
+  "html": "<input type=\"hidden\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "hidden input allows no aria"
+ },
+ {
+  "id": "T061",
+  "area": "naming",
+  "html": "<div aria-label=\"Note\">x</div>",
+  "expected": "error",
+  "rule": "div: naming prohibited"
+ },
+ {
+  "id": "T062",
+  "area": "naming",
+  "html": "<span aria-label=\"Note\">x</span>",
+  "expected": "error",
+  "rule": "span: naming prohibited"
+ },
+ {
+  "id": "T063",
+  "area": "naming",
+  "html": "<p aria-label=\"Note\">x</p>",
+  "expected": "error",
+  "rule": "p: naming prohibited"
+ },
+ {
+  "id": "T064",
+  "area": "naming",
+  "html": "<code aria-label=\"Note\">x</code>",
+  "expected": "error",
+  "rule": "code: naming prohibited"
+ },
+ {
+  "id": "T065",
+  "area": "naming",
+  "html": "<strong aria-label=\"Note\">x</strong>",
+  "expected": "error",
+  "rule": "strong: naming prohibited"
+ },
+ {
+  "id": "T066",
+  "area": "naming",
+  "html": "<em aria-label=\"Note\">x</em>",
+  "expected": "error",
+  "rule": "em: naming prohibited"
+ },
+ {
+  "id": "T067",
+  "area": "naming",
+  "html": "<a aria-label=\"Home\">x</a>",
+  "expected": "error",
+  "rule": "a without href: naming prohibited"
+ },
+ {
+  "id": "T068",
+  "area": "naming",
+  "html": "<span role=\"button\" tabindex=\"0\" aria-label=\"Close\">x</span>",
+  "expected": "pass",
+  "rule": "explicit role permits naming"
+ },
+ {
+  "id": "T069",
+  "area": "naming",
+  "html": "<div role=\"group\" aria-label=\"Filters\">x</div>",
+  "expected": "pass",
+  "rule": "group may be named"
+ },
+ {
+  "id": "T070",
+  "area": "naming",
+  "html": "<a href=\"/x\" aria-label=\"Home\">x</a>",
+  "expected": "pass",
+  "rule": "link may be named"
+ },
+ {
+  "id": "T071",
+  "area": "native-attributes",
+  "html": "<button aria-disabled=\"true\">Send</button>",
+  "expected": "pass",
+  "rule": "aria-disabled in place of disabled"
+ },
+ {
+  "id": "T072",
+  "area": "native-attributes",
+  "html": "<button disabled aria-disabled=\"true\">Send</button>",
+  "expected": "warning",
+  "rule": "both disabled"
+ },
+ {
+  "id": "T073",
+  "area": "native-attributes",
+  "html": "<button disabled aria-disabled=\"false\">Send</button>",
+  "expected": "error",
+  "rule": "conflicting disabled"
+ },
+ {
+  "id": "T074",
+  "area": "native-attributes",
+  "html": "<input required aria-required=\"true\" aria-label=\"x\">",
+  "expected": "warning",
+  "rule": "both required"
+ },
+ {
+  "id": "T075",
+  "area": "native-attributes",
+  "html": "<input required aria-required=\"false\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "conflicting required"
+ },
+ {
+  "id": "T076",
+  "area": "native-attributes",
+  "html": "<input readonly aria-readonly=\"false\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "conflicting readonly"
+ },
+ {
+  "id": "T077",
+  "area": "native-attributes",
+  "html": "<div contenteditable=\"true\" role=\"textbox\" aria-readonly=\"true\" aria-label=\"x\"></div>",
+  "expected": "error",
+  "rule": "readonly on editable content"
+ },
+ {
+  "id": "T078",
+  "area": "native-attributes",
+  "html": "<input placeholder=\"a\" aria-placeholder=\"a\" aria-label=\"x\">",
+  "expected": "error",
+  "rule": "both placeholders"
+ },
+ {
+  "id": "T079",
+  "area": "native-attributes",
+  "html": "<table><tr><td colspan=\"2\" aria-colspan=\"3\">x</td></tr></table>",
+  "expected": "error",
+  "rule": "colspan mismatch"
+ },
+ {
+  "id": "T080",
+  "area": "native-attributes",
+  "html": "<table><tr><td colspan=\"2\" aria-colspan=\"2\">x</td><td>y</td></tr><tr><td>a</td><td>b</td><td>c</td></tr></table>",
+  "expected": "warning",
+  "rule": "colspan duplicated"
+ },
+ {
+  "id": "T081",
+  "area": "native-attributes",
+  "html": "<div hidden aria-hidden=\"true\">x</div>",
+  "expected": "warning",
+  "rule": "hidden plus aria-hidden"
+ },
+ {
+  "id": "T082",
+  "area": "native-attributes",
+  "html": "<div hidden=\"until-found\" aria-hidden=\"true\">x</div>",
+  "expected": "error",
+  "rule": "until-found plus aria-hidden"
+ },
+ {
+  "id": "T083",
+  "area": "native-attributes",
+  "html": "<button aria-hidden=\"true\">x</button>",
+  "expected": "error",
+  "rule": "aria-hidden on focusable element",
+  "accept": [
+   "error",
+   "warning"
+  ],
+  "note": "Spec excludes focusable elements from the MAY but states no explicit MUST NOT"
+ },
+ {
+  "id": "T084",
+  "area": "native-attributes",
+  "html": "<br aria-label=\"x\">",
+  "expected": "error",
+  "rule": "br allows only aria-hidden"
+ },
+ {
+  "id": "T085",
+  "area": "deprecated-and-case",
+  "html": "<ul role=\"directory\"><li>a</li></ul>",
+  "expected": "warning",
+  "rule": "deprecated role"
+ },
+ {
+  "id": "T086",
+  "area": "deprecated-and-case",
+  "html": "<div aria-grabbed=\"false\">x</div>",
+  "expected": "warning",
+  "rule": "deprecated attribute"
+ },
+ {
+  "id": "T087",
+  "area": "deprecated-and-case",
+  "html": "<div aria-dropeffect=\"none\">x</div>",
+  "expected": "warning",
+  "rule": "deprecated attribute"
+ },
+ {
+  "id": "T088",
+  "area": "deprecated-and-case",
+  "html": "<div role=\"MAIN\">x</div>",
+  "expected": "warning",
+  "rule": "role should be lowercase"
+ },
+ {
+  "id": "T089",
+  "area": "deprecated-and-case",
+  "html": "<a href=\"/\" aria-current=\"Page\">Home</a>",
+  "expected": "warning",
+  "rule": "token should be lowercase"
+ },
+ {
+  "id": "T090",
+  "area": "descendants",
+  "html": "<div role=\"button\" tabindex=\"0\"><button>x</button></div>",
+  "expected": "error",
+  "rule": "interactive inside button role"
+ },
+ {
+  "id": "T091",
+  "area": "descendants",
+  "html": "<button><span tabindex=\"0\">x</span></button>",
+  "expected": "error",
+  "rule": "tabindex inside button"
+ },
+ {
+  "id": "T092",
+  "area": "descendants",
+  "html": "<div role=\"link\" tabindex=\"0\"><textarea aria-label=\"x\"></textarea></div>",
+  "expected": "error",
+  "rule": "interactive inside link role"
+ },
+ {
+  "id": "T093",
+  "area": "descendants",
+  "html": "<div role=\"heading\" aria-level=\"2\"><div>x</div></div>",
+  "expected": "error",
+  "rule": "heading takes phrasing content only"
+ },
+ {
+  "id": "T094",
+  "area": "descendants",
+  "html": "<div role=\"button\" tabindex=\"0\"><span>x</span></div>",
+  "expected": "pass",
+  "rule": "phrasing inside button role"
+ },
+ {
+  "id": "T095",
+  "area": "context",
+  "html": "<header role=\"banner\">x</header>",
+  "expected": "warning",
+  "rule": "redundant banner on page header"
+ },
+ {
+  "id": "T096",
+  "area": "context",
+  "html": "<article><header role=\"banner\">x</header></article>",
+  "expected": "error",
+  "rule": "scoped header is generic: banner not allowed"
+ },
+ {
+  "id": "T097",
+  "area": "context",
+  "html": "<footer role=\"group\">x</footer>",
+  "expected": "pass",
+  "rule": "footer allows group"
+ },
+ {
+  "id": "T098",
+  "area": "context",
+  "html": "<ul role=\"list\"><li>a</li></ul>",
+  "expected": "warning",
+  "rule": "redundant; justified only if list styling is removed",
+  "accept": [
+   "warning",
+   "pass"
+  ],
+  "note": "Spec allows the explicit role where list markers are removed"
+ },
+ {
+  "id": "T099",
+  "area": "context",
+  "html": "<body-test aria-hidden=\"true\"></body-test>",
+  "expected": "pass",
+  "rule": "custom element may be hidden"
+ },
+ {
+  "id": "T100",
+  "area": "context",
+  "html": "<!doctype html><html lang=\"en\"><head><title>t</title></head><body aria-hidden=\"true\"><p>x</p></body></html>",
+  "expected": "error",
+  "rule": "aria-hidden on body",
+  "document": true
+ }
+]
